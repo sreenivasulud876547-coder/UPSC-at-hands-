@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#102a43">
+<title>UPSC At Hands</title>
+<style>
+:root{--navy:#102a43;--blue:#1769aa;--gold:#f0b429;--bg:#f4f7fb;--card:#fff;--text:#243b53;--muted:#627d98;--line:#d9e2ec}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.55 system-ui,-apple-system,Segoe UI,Roboto,Arial}
+header{background:linear-gradient(120deg,#102a43,#1769aa);color:white;padding:22px 16px}
+.wrap{max-width:1100px;margin:auto;padding:0 14px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+h1{font-size:25px;margin:0}header p{margin:5px 0 0;color:#d9eaf7}
+select,input,textarea,button{font:inherit}select,input,textarea{padding:10px;border:1px solid var(--line);border-radius:9px;background:white;color:var(--text);max-width:100%}
+nav{display:flex;gap:8px;overflow:auto;padding:13px 0}
+nav button,.btn{border:0;border-radius:9px;padding:10px 14px;background:#e6eef7;color:var(--navy);font-weight:650;cursor:pointer;white-space:nowrap}
+nav button.active,.btn.primary{background:var(--blue);color:white}
+main{padding:18px 0 45px}.hero{background:white;border:1px solid var(--line);border-radius:16px;padding:20px;margin-bottom:16px}
+.hero h2{margin:0 0 6px;font-size:22px}.muted{color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:13px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:13px;padding:16px}
+.card h3{margin:0 0 7px;font-size:17px}.card p{margin:5px 0;color:var(--muted)}
+.card button{margin-top:10px}.section{display:none}.section.active{display:block}
+.list{padding-left:20px}.list li{margin:7px 0}
+.subject-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:9px;margin-top:12px}
+.subject{background:white;border:1px solid var(--line);border-radius:10px;padding:12px;text-align:left;color:var(--text);cursor:pointer}
+.subject:hover{border-color:var(--blue)}
+.panel{background:white;border:1px solid var(--line);border-radius:13px;padding:16px;margin-top:14px}
+textarea{width:100%;min-height:140px;resize:vertical}
+.progress{height:9px;background:#e6eef7;border-radius:9px;overflow:hidden}.progress span{display:block;height:100%;background:#2f855a;width:0}
+.small{font-size:13px}.tag{display:inline-block;background:#fff4d6;color:#805b10;padding:3px 8px;border-radius:20px;font-size:12px;font-weight:700}
+footer{text-align:center;color:var(--muted);padding:20px;font-size:13px}
+@media(max-width:600px){h1{font-size:21px}.hero{padding:16px}}
+</style>
+</head>
+<body>
+<header><div class="wrap top">
+ <div><h1>📘 UPSC At Hands</h1><p id="tagline">Your companion for UPSC Civil Services preparation</p></div>
+ <label class="small">Language<br><select id="language" aria-label="Choose language">
+  <option value="en">English</option><option value="te">తెలుగు</option><option value="hi">हिन्दी</option><option value="kn">ಕನ್ನಡ</option><option value="ta">தமிழ்</option><option value="ml">മലയാളം</option><option value="mr">मराठी</option><option value="bn">বাংলা</option><option value="gu">ગુજરાતી</option><option value="pa">ਪੰਜਾਬੀ</option><option value="ur">اردو</option><option value="or">ଓଡ଼ିଆ</option><option value="as">অসমীয়া</option>
+ </select></label>
+</div></header>
+<div class="wrap">
+<nav id="nav">
+ <button class="active" data-tab="home" data-i18n="home">Home</button>
+ <button data-tab="syllabus" data-i18n="syllabus">Syllabus</button>
+ <button data-tab="optional" data-i18n="optional">Optional Subjects</button>
+ <button data-tab="notes" data-i18n="notes">My Notes</button>
+ <button data-tab="planner" data-i18n="planner">Study Planner</button>
+</nav>
+<main>
+<section id="home" class="section active">
+ <div class="hero"><span class="tag">UPSC CSE</span><h2 data-i18n="welcome">Prepare with clarity and consistency</h2><p class="muted" data-i18n="intro">Study the syllabus, make notes, practise descriptive answers and track your progress.</p></div>
+ <div class="grid">
+  <div class="card"><h3 data-i18n="prelims">Prelims</h3><p>GS Paper I and CSAT Paper II</p><button class="btn primary" onclick="showTab('syllabus')" data-i18n="explore">Explore syllabus</button></div>
+  <div class="card"><h3 data-i18n="mains">Mains</h3><p>Essay, GS I–IV and Optional Paper I &amp; II</p><button class="btn primary" onclick="showTab('syllabus')" data-i18n="explore">Explore syllabus</button></div>
+  <div class="card"><h3 data-i18n="answer">Answer Writing</h3><p>Practise structured descriptive answers and review your writing.</p><button class="btn primary" onclick="showTab('notes')" data-i18n="openNotes">Open notes</button></div>
+  <div class="card"><h3 data-i18n="progress">Study Progress</h3><p id="progressText">0 topics marked complete</p><div class="progress"><span id="progressBar"></span></div><button class="btn" onclick="showTab('planner')" data-i18n="planner">Study Planner</button></div>
+ </div>
+</section>
+<section id="syllabus" class="section">
+ <div class="hero"><h2 data-i18n="syllabus">Syllabus</h2><p class="muted">Use this structure to organise your preparation. Always cross-check the latest official UPSC notification and syllabus PDF.</p></div>
+ <div class="grid">
+  <div class="card"><h3>Prelims – GS Paper I</h3><ul class="list"><li>Current events of national and international importance</li><li>History of India and Indian National Movement</li><li>Indian and World Geography</li><li>Indian Polity and Governance</li><li>Economic and Social Development</li><li>Environment, Ecology, Biodiversity and Climate Change</li><li>General Science</li></ul></div>
+  <div class="card"><h3>Prelims – CSAT Paper II</h3><ul class="list"><li>Comprehension</li><li>Interpersonal and communication skills</li><li>Logical reasoning and analytical ability</li><li>Decision-making and problem-solving</li><li>General mental ability</li><li>Basic numeracy and data interpretation</li></ul></div>
+  <div class="card"><h3>Mains – Essay</h3><p>Essay writing, idea development, structure, examples, arguments and balanced conclusions.</p></div>
+  <div class="card"><h3>Mains – GS I</h3><p>Indian Heritage and Culture; History; Society; Geography of the World and Society.</p></div>
+  <div class="card"><h3>Mains – GS II</h3><p>Constitution; Governance; Polity; Social Justice; International Relations.</p></div>
+  <div class="card"><h3>Mains – GS III</h3><p>Technology; Economic Development; Biodiversity; Environment; Security; Disaster Management.</p></div>
+  <div class="card"><h3>Mains – GS IV</h3><p>Ethics; Integrity; Aptitude; ethical thinkers; public-service values; case-study practice.</p></div>
+  <div class="card"><h3>Personality Test</h3><p>DAF-based preparation, communication, balanced opinions and awareness of current issues.</p></div>
+ </div>
+ <div class="panel"><h3>Topic tracker</h3><p class="muted small">Mark a broad area complete as you finish studying it.</p><div id="topicTracker" class="subject-list"></div></div>
+</section>
+<section id="optional" class="section">
+ <div class="hero"><h2 data-i18n="optional">Optional Subjects</h2><p class="muted">Choose a subject to view its Paper I and Paper II study workspace. Add the official topic list and your notes as you study.</p><input id="subjectSearch" placeholder="Search optional subject..." oninput="filterSubjects()"></div>
+ <div id="subjects" class="subject-list"></div>
+ <div id="subjectDetail" class="panel" hidden></div>
+</section>
+<section id="notes" class="section">
+ <div class="hero"><h2 data-i18n="notes">My Notes &amp; Answer Writing</h2><p class="muted">Write and save your own notes on this device. This is descriptive practice; this app does not contain MCQs or multiple-choice quizzes.</p></div>
+ <input id="noteTitle" placeholder="Topic / answer title" style="width:100%;margin-bottom:10px">
+ <textarea id="noteBody" placeholder="Write your notes, essay outline or Mains answer here..."></textarea>
+ <button class="btn primary" onclick="saveNote()">Save note</button>
+ <div id="savedNotes" class="panel"><h3>Saved notes</h3><p class="muted">No notes saved yet.</p></div>
+</section>
+<section id="planner" class="section">
+ <div class="hero"><h2 data-i18n="planner">Study Planner</h2><p class="muted">Set a daily target and mark your study sessions complete.</p></div>
+ <div class="panel"><label>Today's study target (hours)<br><input type="number" id="targetHours" min="1" max="16" value="6"></label> <label style="margin-left:12px">Date<br><input type="date" id="planDate"></label></div>
+ <div class="panel"><h3>Daily checklist</h3><div id="dailyTasks"></div><p id="taskCount" class="muted small">0 tasks completed</p></div>
+</section>
+</main></div>
+<footer>UPSC At Hands • Independent study companion • Verify the latest syllabus from upsc.gov.in</footer>
+<script>
+const translations={
+en:{tagline:"Your companion for UPSC Civil Services preparation",home:"Home",syllabus:"Syllabus",optional:"Optional Subjects",notes:"My Notes",planner:"Study Planner",welcome:"Prepare with clarity and consistency",intro:"Study the syllabus, make notes, practise descriptive answers and track your progress.",prelims:"Prelims",mains:"Mains",answer:"Answer Writing",progress:"Study Progress",explore:"Explore syllabus",openNotes:"Open notes"},
+te:{tagline:"UPSC సివిల్స్ పరీక్షకు మీ అధ్యయన సహచరి",home:"హోమ్",syllabus:"సిలబస్",optional:"ఆప్షనల్ సబ్జెక్టులు",notes:"నా నోట్స్",planner:"స్టడీ ప్లానర్",welcome:"స్పష్టతతో, క్రమశిక్షణతో సిద్ధం అవ్వండి",intro:"సిలబస్ చదవండి, నోట్స్ తయారు చేయండి, వివరణాత్మక సమాధానాలు రాయండి, మీ పురోగతిని గమనించండి.",prelims:"ప్రిలిమ్స్",mains:"మెయిన్స్",answer:"సమాధాన రచన",progress:"చదువు పురోగతి",explore:"సిలబస్ చూడండి",openNotes:"నోట్స్ తెరవండి"},
+hi:{tagline:"UPSC सिविल सेवा की तैयारी में आपका साथी",home:"होम",syllabus:"पाठ्यक्रम",optional:"वैकल्पिक विषय",notes:"मेरे नोट्स",planner:"अध्ययन योजना",welcome:"स्पष्टता और निरंतरता के साथ तैयारी करें",intro:"पाठ्यक्रम पढ़ें, नोट्स बनाएं, वर्णनात्मक उत्तर लिखें और प्रगति देखें.",prelims:"प्रारंभिक परीक्षा",mains:"मुख्य परीक्षा",answer:"उत्तर लेखन",progress:"अध्ययन प्रगति",explore:"पाठ्यक्रम देखें",openNotes:"नोट्स खोलें"},
+kn:{tagline:"UPSC ನಾಗರಿಕ ಸೇವೆಗಳ ತಯಾರಿಗೆ ನಿಮ್ಮ ಸಂಗಾತಿ",home:"ಮುಖಪುಟ",syllabus:"ಪಠ್ಯಕ್ರಮ",optional:"ಐಚ್ಛಿಕ ವಿಷಯಗಳು",notes:"ನನ್ನ ಟಿಪ್ಪಣಿಗಳು",planner:"ಅಧ್ಯಯನ ಯೋಜನೆ",welcome:"ಸ್ಪಷ್ಟತೆ ಮತ್ತು ನಿರಂತರತೆಯಿಂದ ತಯಾರಿ ಮಾಡಿ",intro:"ಪಠ್ಯಕ್ರಮ ಓದಿ, ಟಿಪ್ಪಣಿಗಳನ್ನು ಮಾಡಿ, ವಿವರಣಾತ್ಮಕ ಉತ್ತರಗಳನ್ನು ಅಭ್ಯಾಸ ಮಾಡಿ.",prelims:"ಪ್ರಿಲಿಮ್ಸ್",mains:"ಮೇನ್ಸ್",answer:"ಉತ್ತರ ಬರವಣಿಗೆ",progress:"ಅಧ್ಯಯನ ಪ್ರಗತಿ",explore:"ಪಠ್ಯಕ್ರಮ ನೋಡಿ",openNotes:"ಟಿಪ್ಪಣಿಗಳನ್ನು ತೆರೆಯಿರಿ"},
+ta:{tagline:"UPSC குடிமைப் பணித் தேர்வுக்கான உங்கள் துணை",home:"முகப்பு",syllabus:"பாடத்திட்டம்",optional:"விருப்பப் பாடங்கள்",notes:"என் குறிப்புகள்",planner:"படிப்புத் திட்டம்",welcome:"தெளிவுடனும் தொடர்ச்சியுடனும் தயாராகுங்கள்",intro:"பாடத்திட்டத்தைப் படித்து, குறிப்புகள் எழுதி, விளக்கமான பதில்களைப் பயிற்சி செய்யுங்கள்.",prelims:"முதல்நிலை",mains:"முதன்மை",answer:"பதில் எழுதுதல்",progress:"படிப்பு முன்னேற்றம்",explore:"பாடத்திட்டத்தைப் பார்க்க",openNotes:"குறிப்புகளைத் திற"},
+ml:{tagline:"UPSC സിവിൽ സർവീസ് തയ്യാറെടുപ്പിനുള്ള നിങ്ങളുടെ കൂട്ടായി",home:"ഹോം",syllabus:"സിലബസ്",optional:"ഐച്ഛിക വിഷയങ്ങൾ",notes:"എന്റെ കുറിപ്പുകൾ",planner:"പഠന പദ്ധതി",welcome:"വ്യക്തതയോടെയും സ്ഥിരതയോടെയും തയ്യാറെടുക്കൂ",intro:"സിലബസ് പഠിക്കുക, കുറിപ്പുകൾ തയ്യാറാക്കുക, വിവരണാത്മക ഉത്തരങ്ങൾ പരിശീലിക്കുക.",prelims:"പ്രിലിംസ്",mains:"മെയിൻസ്",answer:"ഉത്തരമെഴുത്ത്",progress:"പഠന പുരോഗതി",explore:"സിലബസ് കാണുക",openNotes:"കുറിപ്പുകൾ തുറക്ക"},
+mr:{tagline:"UPSC नागरी सेवा परीक्षेच्या तयारीसाठी तुमचा साथीदार",home:"मुख्यपृष्ठ",syllabus:"अभ्यासक्रम",optional:"ऐच्छिक विषय",notes:"माझ्या नोंदी",planner:"अभ्यास नियोजन",welcome:"स्पष्टता आणि सातत्याने तयारी करा",intro:"अभ्यासक्रम वाचा, नोंदी करा आणि वर्णनात्मक उत्तरे लिहिण्याचा सराव करा.",prelims:"पूर्व परीक्षा",mains:"मुख्य परीक्षा",answer:"उत्तर लेखन",progress:"अभ्यास प्रगती",explore:"अभ्यासक्रम पहा",openNotes:"नोंदी उघडा"},
+bn:{tagline:"UPSC সিভিল সার্ভিস প্রস্তুতির সঙ্গী",home:"হোম",syllabus:"পাঠ্যক্রম",optional:"ঐচ্ছিক বিষয়",notes:"আমার নোট",planner:"পড়ার পরিকল্পনা",welcome:"স্পষ্টতা ও ধারাবাহিকতার সঙ্গে প্রস্তুতি নিন",intro:"পাঠ্যক্রম পড়ুন, নোট তৈরি করুন এবং বর্ণনামূলক উত্তর অনুশীলন করুন।",prelims:"প্রিলিমস",mains:"মেইনস",answer:"উত্তর লেখা",progress:"পড়াশোনার অগ্রগতি",explore:"পাঠ্যক্রম দেখুন",openNotes:"নোট খুলুন"},
+gu:{tagline:"UPSC સિવિલ સર્વિસ તૈયારી માટે તમારો સાથી",home:"હોમ",syllabus:"અભ્યાસક્રમ",optional:"વૈકલ્પિક વિષયો",notes:"મારી નોંધો",planner:"અભ્યાસ યોજના",welcome:"સ્પષ્ટતા અને સતત પ્રયત્નથી તૈયારી કરો",intro:"અભ્યાસક્રમ વાંચો, નોંધો બનાવો અને વર્ણનાત્મક જવાબોનો અભ્યાસ કરો.",prelims:"પ્રિલિમ્સ",mains:"મેઇન્સ",answer:"જવાબ લેખન",progress:"અભ્યાસ પ્રગતિ",explore:"અભ્યાસક્રમ જુઓ",openNotes:"નોંધો ખોલો"},
+pa:{tagline:"UPSC ਸਿਵਲ ਸੇਵਾਵਾਂ ਦੀ ਤਿਆਰੀ ਲਈ ਤੁਹਾਡਾ ਸਾਥੀ",home:"ਮੁੱਖ ਪੰਨਾ",syllabus:"ਪਾਠਕ੍ਰਮ",optional:"ਵਿਕਲਪਿਕ ਵਿਸ਼ੇ",notes:"ਮੇਰੇ ਨੋਟਸ",planner:"ਪੜ੍ਹਾਈ ਯੋਜਨਾ",welcome:"ਸਪਸ਼ਟਤਾ ਅਤੇ ਲਗਾਤਾਰ ਮਿਹਨਤ ਨਾਲ ਤਿਆਰੀ ਕਰੋ",intro:"ਪਾਠਕ੍ਰਮ ਪੜ੍ਹੋ, ਨੋਟਸ ਬਣਾਓ ਅਤੇ ਵਰਣਨਾਤਮਕ ਉੱਤਰਾਂ ਦਾ ਅਭਿਆਸ ਕਰੋ।",prelims:"ਪ੍ਰਿਲਿਮਜ਼",mains:"ਮੇਨਜ਼",answer:"ਉੱਤਰ ਲਿਖਣਾ",progress:"ਪੜ੍ਹਾਈ ਦੀ ਤਰੱਕੀ",explore:"ਪਾਠਕ੍ਰਮ ਵੇਖੋ",openNotes:"ਨੋਟਸ ਖੋਲ੍ਹੋ"},
+ur:{tagline:"UPSC سول سروسز کی تیاری میں آپ کا ساتھی",home:"ہوم",syllabus:"نصاب",optional:"اختیاری مضامین",notes:"میرے نوٹس",planner:"مطالعے کا منصوبہ",welcome:"وضاحت اور مستقل مزاجی سے تیاری کریں",intro:"نصاب پڑھیں، نوٹس بنائیں اور تشریحی جوابات کی مشق کریں۔",prelims:"پریلمز",mains:"مینز",answer:"جواب نویسی",progress:"مطالعے کی پیش رفت",explore:"نصاب دیکھیں",openNotes:"نوٹس کھولیں"},
+or:{tagline:"UPSC ସିଭିଲ୍ ସର୍ଭିସ୍ ପ୍ରସ୍ତୁତି ପାଇଁ ଆପଣଙ୍କ ସାଥୀ",home:"ମୁଖ୍ୟ ପୃଷ୍ଠା",syllabus:"ପାଠ୍ୟକ୍ରମ",optional:"ଇଚ୍ଛାଧୀନ ବିଷୟ",notes:"ମୋ ନୋଟ୍",planner:"ପଢ଼ା ଯୋଜନା",welcome:"ସ୍ପଷ୍ଟତା ଓ ନିୟମିତତା ସହ ପ୍ରସ୍ତୁତି କରନ୍ତୁ",intro:"ପାଠ୍ୟକ୍ରମ ପଢ଼ନ୍ତୁ, ନୋଟ୍ କରନ୍ତୁ ଏବଂ ବର୍ଣ୍ଣନାତ୍ମକ ଉତ୍ତର ଅଭ୍ୟାସ କରନ୍ତୁ।",prelims:"ପ୍ରିଲିମ୍ସ",mains:"ମେନ୍ସ",answer:"ଉତ୍ତର ଲେଖନ",progress:"ପଢ଼ାର ଅଗ୍ରଗତି",explore:"ପାଠ୍ୟକ୍ରମ ଦେଖନ୍ତୁ",openNotes:"ନୋଟ୍ ଖୋଲନ୍ତୁ"},
+as:{tagline:"UPSC অসামৰিক সেৱাৰ প্ৰস্তুতিত আপোনাৰ সংগী",home:"মুখ্যপৃষ্ঠা",syllabus:"পাঠ্যক্ৰম",optional:"বৈকল্পিক বিষয়",notes:"মোৰ টোকা",planner:"অধ্যয়ন পৰিকল্পনা",welcome:"স্পষ্টতা আৰু নিয়মীয়াতাৰে প্ৰস্তুতি লওক",intro:"পাঠ্যক্ৰম পঢ়ক, টোকা লিখক আৰু বৰ্ণনামূলক উত্তৰ অনুশীলন কৰক।",prelims:"প্ৰিলিমছ",mains:"মেইনছ",answer:"উত্তৰ লিখন",progress:"অধ্যয়নৰ অগ্ৰগতি",explore:"পাঠ্যক্ৰম চাওক",openNotes:"টোকা খোলক"}
+};
+const optionals=["Agriculture","Animal Husbandry & Veterinary Science","Anthropology","Botany","Chemistry","Civil Engineering","Commerce & Accountancy","Economics","Electrical Engineering","Geography","Geology","History","Law","Management","Mathematics","Mechanical Engineering","Medical Science","Philosophy","Physics","Political Science & International Relations","Psychology","Public Administration","Sociology","Statistics","Zoology","Assamese Literature","Bengali Literature","Bodo Literature","Dogri Literature","English Literature","Gujarati Literature","Hindi Literature","Kannada Literature","Kashmiri Literature","Konkani Literature","Maithili Literature","Malayalam Literature","Manipuri Literature","Marathi Literature","Nepali Literature","Odia Literature","Punjabi Literature","Sanskrit Literature","Santhali Literature","Sindhi Literature","Tamil Literature","Telugu Literature","Urdu Literature"];
+const topics=["Prelims GS I","CSAT Paper II","Essay","GS I","GS II","GS III","GS IV","Current Affairs","Optional Paper I","Optional Paper II","Personality Test"];
+function showTab(id){document.querySelectorAll(".section").forEach(x=>x.classList.toggle("active",x.id===id));document.querySelectorAll("nav button").forEach(x=>x.classList.toggle("active",x.dataset.tab===id));}
+document.querySelectorAll("nav button").forEach(b=>b.addEventListener("click",()=>showTab(b.dataset.tab)));
+function applyLanguage(){let t=translations[document.getElementById("language").value]||translations.en;document.querySelectorAll("[data-i18n]").forEach(el=>{let k=el.dataset.i18n;if(t[k])el.textContent=t[k]});document.getElementById("tagline").textContent=t.tagline||translations.en.tagline}
+document.getElementById("language").addEventListener("change",applyLanguage);
+function renderSubjects(){document.getElementById("subjects").innerHTML=optionals.map(s=>`<button class="subject" onclick="openSubject('${s.replace(/'/g,"\\'")}')">${s}</button>`).join("")}
+function filterSubjects(){let q=document.getElementById("subjectSearch").value.toLowerCase();document.querySelectorAll("#subjects .subject").forEach(b=>b.hidden=!b.textContent.toLowerCase().includes(q))}
+function openSubject(s){let d=document.getElementById("subjectDetail");d.hidden=false;d.innerHTML=`<h3>${s}</h3><div class="grid"><div class="card"><h3>Paper I</h3><p>Add and study the official Paper I topics here.</p><textarea aria-label="Paper I notes" placeholder="Paper I topic list and notes..."></textarea></div><div class="card"><h3>Paper II</h3><p>Add and study the official Paper II topics here.</p><textarea aria-label="Paper II notes" placeholder="Paper II topic list and notes..."></textarea></div></div><p class="small muted">Please use the latest UPSC official syllabus for the exact topic headings.</p>`;d.scrollIntoView({behavior:"smooth",block:"start"})}
+function loadTracker(){let done=JSON.parse(localStorage.getItem("upscDone")||"[]");document.getElementById("topicTracker").innerHTML=topics.map((t,i)=>`<label class="subject"><input type="checkbox" ${done.includes(i)?"checked":""} onchange="toggleTopic(${i},this.checked)"> ${t}</label>`).join("");updateProgress()}
+function toggleTopic(i,v){let d=JSON.parse(localStorage.getItem("upscDone")||"[]");d=v?[...new Set([...d,i])]:d.filter(x=>x!==i);localStorage.setItem("upscDone",JSON.stringify(d));updateProgress()}
+function updateProgress(){let d=JSON.parse(localStorage.getItem("upscDone")||"[]"),p=Math.round(d.length/topics.length*100);document.getElementById("progressText").textContent=`${d.length} of ${topics.length} study areas completed`;document.getElementById("progressBar").style.width=p+"%"}
+function saveNote(){let title=document.getElementById("noteTitle").value.trim(),body=document.getElementById("noteBody").value.trim();if(!title||!body){alert("Please enter a title and your notes.");return}let n=JSON.parse(localStorage.getItem("upscNotes")||"[]");n.unshift({title,body,date:new Date().toLocaleDateString()});localStorage.setItem("upscNotes",JSON.stringify(n));document.getElementById("noteTitle").value="";document.getElementById("noteBody").value="";renderNotes()}
+function renderNotes(){let n=JSON.parse(localStorage.getItem("upscNotes")||"[]"),el=document.getElementById("savedNotes");el.innerHTML="<h3>Saved notes</h3>"+(n.length?n.map((x,i)=>`<div class="panel"><strong>${escapeHtml(x.title)}</strong><p class="small muted">${x.date}</p><p>${escapeHtml(x.body).replace(/\n/g,"<br>")}</p><button class="btn" onclick="deleteNote(${i})">Delete</button></div>`).join(""):"<p class='muted'>No notes saved yet.</p>")}
+function deleteNote(i){let n=JSON.parse(localStorage.getItem("upscNotes")||"[]");n.splice(i,1);localStorage.setItem("upscNotes",JSON.stringify(n));renderNotes()}
+function escapeHtml(s){return s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+const tasks=["Read one syllabus topic","Study a standard source","Read current affairs","Write one descriptive answer","Revise yesterday's notes"];
+function renderTasks(){let done=JSON.parse(localStorage.getItem("upscTasks")||"[]");document.getElementById("dailyTasks").innerHTML=tasks.map((t,i)=>`<label style="display:block;padding:8px 0"><input type="checkbox" ${done.includes(i)?"checked":""} onchange="toggleTask(${i},this.checked)"> ${t}</label>`).join("");document.getElementById("taskCount").textContent=`${done.length} of ${tasks.length} tasks completed`}
+function toggleTask(i,v){let d=JSON.parse(localStorage.getItem("upscTasks")||"[]");d=v?[...new Set([...d,i])]:d.filter(x=>x!==i);localStorage.setItem("upscTasks",JSON.stringify(d));renderTasks()}
+document.getElementById("planDate").value=new Date().toISOString().slice(0,10);
+renderSubjects();loadTracker();renderNotes();renderTasks();applyLanguage();
+</script>
+</body></html>
