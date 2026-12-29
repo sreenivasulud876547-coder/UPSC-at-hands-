@@ -124,10 +124,4 @@ function saveNote(){let title=document.getElementById("noteTitle").value.trim(),
 function renderNotes(){let n=JSON.parse(localStorage.getItem("upscNotes")||"[]"),el=document.getElementById("savedNotes");el.innerHTML="<h3>Saved notes</h3>"+(n.length?n.map((x,i)=>`<div class="panel"><strong>${escapeHtml(x.title)}</strong><p class="small muted">${x.date}</p><p>${escapeHtml(x.body).replace(/\n/g,"<br>")}</p><button class="btn" onclick="deleteNote(${i})">Delete</button></div>`).join(""):"<p class='muted'>No notes saved yet.</p>")}
 function deleteNote(i){let n=JSON.parse(localStorage.getItem("upscNotes")||"[]");n.splice(i,1);localStorage.setItem("upscNotes",JSON.stringify(n));renderNotes()}
 function escapeHtml(s){return s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
-const tasks=["Read one syllabus topic","Study a standard source","Read current affairs","Write one descriptive answer","Revise yesterday's notes"];
-function renderTasks(){let done=JSON.parse(localStorage.getItem("upscTasks")||"[]");document.getElementById("dailyTasks").innerHTML=tasks.map((t,i)=>`<label style="display:block;padding:8px 0"><input type="checkbox" ${done.includes(i)?"checked":""} onchange="toggleTask(${i},this.checked)"> ${t}</label>`).join("");document.getElementById("taskCount").textContent=`${done.length} of ${tasks.length} tasks completed`}
-function toggleTask(i,v){let d=JSON.parse(localStorage.getItem("upscTasks")||"[]");d=v?[...new Set([...d,i])]:d.filter(x=>x!==i);localStorage.setItem("upscTasks",JSON.stringify(d));renderTasks()}
-document.getElementById("planDate").value=new Date().toISOString().slice(0,10);
-renderSubjects();loadTracker();renderNotes();renderTasks();applyLanguage();
-</script>
-</body></html>
+const tasks=["Read one syllabus topic","Study
